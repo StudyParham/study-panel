@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14104a">
+<title>استودیو مطالعه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Vazirmatn,sans-serif;-webkit-tap-highlight-color:transparent}
+body{color:#f3f1ff;background:#0a0b22;padding:12px 12px 110px;line-height:1.8}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 90% 10%,#4a2fbd99,transparent 45%),radial-gradient(circle at 50% 70%,#7a2d5c77,transparent 40%),radial-gradient(circle at 0 100%,#0d5a60,transparent 55%)}
+.wrap{max-width:520px;margin:auto}
+button{color:inherit;font-size:13px;font-weight:700;background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;padding:8px 12px}
+small{font-size:11px;color:#d0ccf2}
+.on{background:linear-gradient(120deg,#34e0c0,#7c5cff);box-shadow:0 5px 18px #7c5cff77}
+.card{background:#ffffff0c;border:1px solid #ffffff26;border-radius:24px;padding:15px;margin-bottom:12px;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h3{font-size:15px;margin-bottom:10px;border-right:4px solid #6c8cff;padding-right:9px}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:-40%;animation:aurora 9s ease-in-out infinite alternate}
+.hero:after{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#fff8 1px,transparent 2px);background-size:73px 61px,113px 97px;animation:tw 3s infinite alternate}
+.hero>*{position:relative;z-index:1}
+.hero[data-t=morning]{background:linear-gradient(160deg,#2b5a9e,#b65f7c 60%,#d9844a)}
+.hero[data-t=noon]{background:linear-gradient(160deg,#0b5fb0,#1678b8 60%,#23919f)}
+.hero[data-t=evening]{background:linear-gradient(160deg,#2a1248,#7a2d62 55%,#c4553a)}
+.hero[data-t=night]{background:linear-gradient(160deg,#0a1030,#1b2b66 60%,#14224f)}
+.hero[data-t=morning]:before{background:radial-gradient(circle at 28% 68%,#fff3b0aa,#ffb34755 14%,transparent 28%)}
+.hero[data-t=noon]:before{background:radial-gradient(circle at 28% 32%,#fffbe0aa,#ffe06644 12%,transparent 26%),radial-gradient(ellipse at 70% 65%,#ffffff44,transparent 25%)}
+.hero[data-t=evening]:before{background:radial-gradient(circle at 25% 70%,#fff1a8aa,#ff8a4c66 15%,transparent 32%),radial-gradient(ellipse at 65% 45%,#ff5c9355,transparent 30%)}
+.hero[data-t=night]:before{background:radial-gradient(ellipse at 30% 40%,#34e0c077,transparent 30%),radial-gradient(ellipse at 70% 55%,#8b6cff99,transparent 33%)}
+.hero[data-t=morning]:after,.hero[data-t=noon]:after{display:none}
+.quote{margin-top:10px;font-weight:700;font-size:13px}
+@keyframes aurora{to{transform:translate(10%,-7%) rotate(10deg)}}
+@keyframes tw{to{opacity:.3}}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.av{width:54px;height:54px;flex:none;border-radius:50%;border:2px solid #ffffff99;background:#534ab0 center/cover;display:grid;place-items:center;font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{background:#ffffff14;border:1px solid #ffffff2b;border-radius:18px;padding:10px 6px;text-align:center;min-width:0}
+.stat b{display:block;font-size:14px}
+.e{display:inline-block;font-style:normal;font-size:22px}
+.fire{animation:fire .7s ease-in-out infinite alternate;transform-origin:bottom}
+.swing{animation:swing 1.4s ease-in-out infinite alternate}
+.bounce{animation:bounce 1.1s ease-in-out infinite alternate}
+@keyframes fire{to{transform:scale(1.2,1.3) rotate(5deg)}}
+@keyframes swing{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes bounce{to{transform:translateY(-6px) scale(1.1)}}
+.item{display:flex;justify-content:space-between;gap:8px;background:#0004;border-right:6px solid;border-radius:14px;padding:9px 12px;margin-top:8px}
+.item div{min-width:0;overflow-wrap:anywhere}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:8px 2px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.day{aspect-ratio:.8;padding:0;border-radius:13px;border:1px solid #ffffff26;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4}
+.day b{font-size:14px}.day span{font-size:9px}
+.g{background:linear-gradient(145deg,#4ade80,#0f9d63);border-color:#86efac}
+.o{background:linear-gradient(145deg,#ffd23f,#ff8a1f);border-color:#ffe08a;color:#241300}
+.r{background:linear-gradient(145deg,#ff3d5e,#8b2cf5);border-color:#ff8fb0;box-shadow:0 0 12px #c02fd088}
+.gymday{background:linear-gradient(145deg,#8066ff,#4527b0)}
+.rest{opacity:.38}
+.missed{background:linear-gradient(145deg,#ff5c7a,#8f1d45)}
+.today{outline:3px solid #fff;outline-offset:1px}
+.sel{transform:scale(1.12);box-shadow:0 0 14px #fff8}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px;font-size:11px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-left:4px;vertical-align:middle}
+.track{height:11px;background:#ffffff18;border-radius:20px;overflow:hidden;margin:3px 0 11px}
+.track b{display:block;height:100%;border-radius:20px;animation:grow .8s both}
+@keyframes grow{from{width:0}}
+.ring{width:170px;height:170px;border-radius:50%;margin:auto;display:grid;place-items:center}
+.ring div{width:136px;height:136px;border-radius:50%;background:#17123f;display:grid;place-content:center;text-align:center}
+.ring b{font-size:30px;font-weight:900}
+svg{width:100%;display:block}
+svg text{fill:#e5e2ff;font-size:10px;font-weight:700}
+.rise{animation:rise .7s both;transform-box:fill-box;transform-origin:bottom}
+@keyframes rise{from{transform:scaleY(0)}}
+.draw{stroke-dasharray:100;animation:draw 1.2s both}
+@keyframes draw{from{stroke-dashoffset:100}}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;padding:6px;border-radius:24px;border:1px solid #ffffff33;background:linear-gradient(#4a2fbd,#211468);z-index:2}
+nav button{flex:1;background:none;border-color:transparent;padding:6px 0;font-size:10px}
+nav svg{width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav .act{background:#ffffff1c;border-color:#ffffff33}
+nav .act svg{stroke:#ffc83d;filter:drop-shadow(0 0 6px #ffc83d);animation:bounce .5s 2 alternate}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="hero" class="card hero"></div><div id="view"></div></div>
+<nav id="nav"></nav>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='studyViewer';
+const palette=['#ffc83d','#34e0c0','#ff5c93','#6c9cff','#b57bff','#ff9f43','#6ee07a','#ff6b7a','#48d0e8'];
+let D={name:'',photo:'',logs:[],gym:{},colors:{}};
+try{Object.assign(D,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fa=n=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:1,useGrouping:false});
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const date=s=>new Date(s+'T12:00');
+const add=(s,n)=>{const d=date(s);d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date(Date.now()-7*36e5));
+const jf=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'});
+const J=s=>{const o={};jf.formatToParts(date(s)).forEach(p=>o[p.type]=parseInt(p.value));return o};
+const pf=(s,o)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(date(s));
+const full=s=>pf(s,{weekday:'long',day:'numeric',month:'long'});
+const month=s=>pf(s,{month:'long',year:'numeric'});
+const on=d=>D.logs.filter(l=>l.date===d);
+const sum=a=>a.reduce((t,l)=>t+l.sec,0);
+const dur=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?fa(h)+' ساعت'+(m%60?' و '+fa(m%60)+' دقیقه':''):fa(m)+' دقیقه'};
+const odd=d=>J(d).day%2===1;
+const color=n=>D.colors[n]||palette[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%palette.length];
+const level=s=>s>360*60?'r':s>180*60?'o':s>0?'g':'';
+function monthDays(off){
+ let s=add(today(),1-J(today()).day);
+ for(let i=0;i<Math.abs(off);i++){
+  if(off<0){s=add(s,-1);s=add(s,1-J(s).day)}
+  else{const m=J(s).month;while(J(s).month===m)s=add(s,1)}
+ }
+ const a=[],m=J(s).month;while(J(s).month===m){a.push(s);s=add(s,1)}return a;
+}
+const last=n=>Array.from({length:n},(_,i)=>add(today(),i-n+1));
+const bySub=days=>{const o=Object.create(null);D.logs.filter(l=>days.includes(l.date)).forEach(l=>o[l.s]=(o[l.s]||0)+l.sec);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+function streak(){let d=today(),n=0;if(!on(d).length)d=add(d,-1);while(on(d).length){n++;d=add(d,-1)}return n}
+
+/* خواندن فایل پشتیبان */
+const latin=s=>String(s).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+function parseDate(v){
+ if(typeof v==='number')return v>1e11?iso(new Date(v-7*36e5)):null;
+ if(typeof v!=='string')return null;
+ const m=latin(v).match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(!m)return null;
+ const [y,mo,d]=m.slice(1).map(Number);
+ if(y>1700)return iso(new Date(y,mo-1,d,12));
+ let s=(y+621)+'-03-19';
+ for(let i=0;i<5&&!(J(s).month===1&&J(s).day===1);i++)s=add(s,1);
+ return add(s,(mo<=6?(mo-1)*31:186+(mo-7)*30)+d-1);
+}
+function convert(o){
+ const out={name:o.name||o.userName||o.profile?.name||'',photo:o.photo||o.avatar||o.profile?.photo||'',logs:[],gym:{},colors:{}};
+ if(!/^data:image\/[a-z+]+;base64,[\w+\/=]+$/i.test(out.photo))out.photo='';
+ const ids={math:'ریاضی',physics:'فیزیک',chemistry:'شیمی',chem:'شیمی',biology:'زیست‌شناسی',bio:'زیست‌شناسی',literature:'ادبیات',arabic:'عربی',english:'انگلیسی',religion:'دین و زندگی',geology:'زمین‌شناسی'};
+ const nameOf=x=>x&&(x.name||x.title||x.label||x.fa);
+ const hasTime=x=>['sec','seconds','durationSec','minutes','mins','min','duration','hours','date'].some(k=>k in x);
+ const validColor=c=>/^(#[\da-f]{3,8}|hsl\([\d.,% ]+\))$/i.test(c);
+ (function find(v,key){
+  if(!v||typeof v!=='object')return;
+  const n=Array.isArray(v)?null:nameOf(v);
+  if(typeof n==='string'&&!hasTime(v)){
+   const id=v.id??v.key??v.uid??key;
+   if(id!=null)ids[id]=n;
+   if(validColor(v.color))out.colors[n]=v.color;
+  }
+  Object.entries(v).forEach(([k,x])=>find(x,Array.isArray(v)?null:k));
+ })(o,null);
+ const list=Object.values(o.subs||o.subjects||o.lessons||o.data?.subjects||{});
+ list.forEach(x=>{if(Array.isArray(x)&&validColor(x[1]))out.colors[x[0]]=x[1]});
+ const at=i=>{const x=list[i];return Array.isArray(x)?x[0]:typeof x==='string'?x:nameOf(x)};
+ const known=new Set([...Object.values(ids),...list.map((x,i)=>at(i))].filter(Boolean));
+ function subject(v,key){
+  const keys=Object.keys(v).filter(k=>/sub|lesson|course|book|dars|topic|categ|^sid$/i.test(k));
+  for(const k of [...keys,'s','name','title','l']){
+   const x=v[k];if(x==null||x==='')continue;
+   if(typeof x==='object'){const n=nameOf(x)||ids[x.id];if(n)return n;continue}
+   if(ids[x])return ids[x];
+   if(Number.isInteger(x)&&at(x))return at(x);
+   if(typeof x==='string'&&isNaN(x))return x;
+  }
+  for(const [k,x] of Object.entries(v)){
+   if(['id','note','desc'].includes(k))continue;
+   if(known.has(x))return x;
+   if(typeof x==='string'&&ids[x])return ids[x];
+  }
+  return ids[key]||(known.has(key)?key:'نامشخص');
+ }
+ let sample=null;
+ const skip=['subs','subjects','lessons','gym','workouts','workout','exercise','sport','profile','settings','goals'];
+ (function walk(v,ctx,key){
+  if(!v||typeof v!=='object')return;
+  if(Array.isArray(v))return v.forEach(x=>walk(x,ctx,key));
+  const d=parseDate(v.date??v.day??v.dateKey??v.createdAt)||ctx;
+  const sec=v.sec??v.seconds??v.durationSec,h=v.hours??v.h,m=v.minutes??v.mins??v.min??v.duration;
+  if(d&&(sec??h??m)!=null){
+   const total=sec!=null?+sec:(+h||0)*3600+(+m||0)*60;
+   if(total>0){
+    const s=String(subject(v,key));
+    if(s==='نامشخص'&&!sample)sample=v;
+    out.logs.push({date:d,s,sec:total,note:String(v.note??v.desc??'')});
+   }
+   return;
+  }
+  for(const [k,x] of Object.entries(v))if(!skip.includes(k))walk(x,parseDate(k)||d,parseDate(k)?key:k);
+ })(o,null,null);
+ const g=o.gym||o.workouts||o.workout||o.exercise||o.sport||{};
+ const done=x=>{const v=x&&typeof x==='object'?x.done??x.status??true:x;return !(v===false||v===0||/miss|no|fail|skip|false/i.test(v))};
+ if(Array.isArray(g))g.forEach(x=>{const d=parseDate(x?.date??x);if(d)out.gym[d]=done(x)});
+ else for(const [k,x] of Object.entries(g)){const d=parseDate(k);if(d&&x!=null)out.gym[d]=done(x)}
+ const debug=sample&&JSON.stringify({keys:Object.keys(o),record:sample,subjects:list.slice(0,3)});
+ return {data:out,debug};
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const o=JSON.parse((await f.text()).replace(/^\uFEFF/,'')),{data,debug}=convert(o);
+  if(!data.logs.length&&!Object.keys(data.gym).length)alert('داده‌ای شناخته نشد. کلیدهای فایل: '+Object.keys(o).join('، '));
+  else{
+   D=data;
+   try{localStorage.setItem(KEY,JSON.stringify(D))}catch(x){alert('وارد شد ولی ذخیره نشد')}
+   if(window.PanelSync&&PanelSync.configured&&o.subs&&o.logs)PanelSync.save(o);
+   render();
+   alert(`${fa(D.logs.length)} جلسه‌ی مطالعه و ${fa(Object.keys(D.gym).length)} روز ورزش وارد شد`);
+   if(debug)prompt('اسم بعضی درس‌ها پیدا نشد. این متن را کپی کن و بفرست:',debug);
+  }
+ }catch(x){alert('فایل خوانده نشد. باید پشتیبان JSON باشه.')}
+ e.target.value='';
+};
+
+/* صفحه‌ها */
+let tab=0,range=7,type='bar',off=0,sel=today(),shown='';
+const ic=['<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>','<path d="M4 20V10M10 20V4M16 20v-7M2 21h20"/>','<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 13v7M8 21h8"/>','<path d="M2 12h20M6 6v12M18 6v12"/>'];
+const names=['خانه','تقویم','نمودار','جمع‌بندی','ورزش'];
+const quotes=['کم نیار، فقط ادامه بده؛ ثبات از استعداد قوی‌تره 💪','یه قدم کوچیک بهتر از صد تا فکره 🎯','امروز هم یه آجر روی آجر بذار 🧱','تمرکز کن، نتیجه خودش میاد ✨','سختیِ امروز، راحتیِ فرداست 🚀','از دیروزِ خودت بهتر باش 🌱','شروع کن؛ انگیزه وسط راه می‌رسه 🔥'];
+const period=()=>{const h=new Date().getHours();return h<5||h>=20?'night':h<12?'morning':h<17?'noon':'evening'};
+const hello={morning:'صبح',noon:'ظهر',evening:'عصر',night:'شب'};
+const stat=(e,a,t,v)=>`<div class="stat"><i class="e ${a}">${e}</i><small style="display:block">${t}</small><b>${v}</b></div>`;
+const list=d=>on(d).map(l=>`<div class="item" style="border-right-color:${color(l.s)}"><div><b>${esc(l.s)}</b><br><small>${esc(l.note)}</small></div><b style="color:#ffc83d;font-size:12px">${dur(l.sec)}</b></div>`).join('')||'<small>برای این روز چیزی ثبت نشده.</small>';
+const ranges=()=>`<div class="tabs">${[1,7,14,30].map(n=>`<button class="${n===range?'on':''}" data-a="range" data-v="${n}">${n===1?'امروز':fa(n)+' روزه'}</button>`).join('')}</div>`;
+const bars=(a,max)=>a.map(([n,s])=>`<div class="row between"><b>${esc(n)}</b><small>${dur(s)}</small></div><div class="track"><b style="width:${s/max*100}%;background:${color(n)}"></b></div>`).join('')||'<small>داده‌ای نیست.</small>';
+
+function home(){
+ const t=today(),s=sum(on(t)),p=Math.min(100,s/14400*100);
+ return `<div class="card"><h3>امروز</h3><div class="ring" style="background:conic-gradient(#34e0c0,#7c5cff ${p}%,#ffffff1c 0)"><div><b>${fa(s/3600)}</b><small>ساعت مطالعه</small></div></div></div><div class="card"><h3>مطالعات امروز</h3>${list(t)}</div>`;
+}
+function calendar(){
+ const days=monthDays(off),pad=(date(days[0]).getDay()+1)%7;
+ return `<div class="card"><div class="row between" style="margin-bottom:12px"><button data-a="month" data-v="-1">▶</button><b>${month(days[0])}</b><button data-a="month" data-v="1">◀</button></div>
+ <div class="grid">${['ش','ی','د','س','چ','پ','ج'].map(x=>`<small>${x}</small>`).join('')}${'<i></i>'.repeat(pad)}${days.map(d=>{const s=sum(on(d));return `<button class="day ${level(s)} ${d===today()?'today':''} ${d===sel?'sel':''}" data-a="day" data-v="${d}"><b>${fa(J(d).day)}</b>${s?`<span>${fa(Math.round(s/60))} د</span>`:''}</button>`}).join('')}</div>
+ <div class="legend"><span><i class="g"></i>تا ۱۸۰ دقیقه</span><span><i class="o"></i>بالای ۱۸۰</span><span><i class="r"></i>بالای ۳۶۰</span></div></div>
+ <div class="card"><h3>${full(sel)}</h3><small>جمع: ${dur(sum(on(sel)))}</small>${list(sel)}</div>`;
+}
+function chart(){
+ const days=last(range),total=sum(D.logs.filter(l=>days.includes(l.date)));
+ let body;
+ if(type==='pie'){
+  let a=0;
+  const items=bySub(days);
+  body=total?`<svg viewBox="0 0 200 200" style="max-width:260px;margin:auto"><g transform="rotate(-90 100 100)">${items.map(([n,s])=>{const p=s/total*100,c=`<circle cx="100" cy="100" r="70" fill="none" stroke="${color(n)}" stroke-width="42" pathLength="100" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${-a}"/>`;a+=p;return c}).join('')}</g><text x="100" y="105" text-anchor="middle" style="font-size:15px">${fa(Math.round(total/60))} دقیقه</text></svg>${items.map(([n,s])=>`<div class="row between"><span><b style="color:${color(n)}">●</b> ${esc(n)}</span><small>${fa(Math.round(s/total*100))}٪ • ${dur(s)}</small></div>`).join('')}`:'<small>در این بازه داده‌ای نیست.</small>';
+ }else{
+  const v=days.map(d=>Math.round(sum(on(d))/60)),max=Math.max(60,...v),w=320/range;
+  const p=v.map((n,i)=>[320-w*(i+.5),185-n/max*155]);
+  const line=p.map(q=>q.join(',')).join(' ');
+  body=`<svg viewBox="-5 0 330 210"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34e0c0"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>${[30,82,133,185].map(y=>`<line x1="0" x2="320" y1="${y}" y2="${y}" stroke="#ffffff1c"/>`).join('')}
+  ${type==='line'?`<polyline class="draw" pathLength="100" points="${line}" fill="none" stroke="#34e0c0" stroke-width="3" stroke-linejoin="round"/>`:''}
+  ${p.map(([x,y],i)=>(type==='bar'?`<rect class="rise" x="${x-w*.3}" y="${y}" width="${w*.6}" height="${185-y}" rx="${Math.min(6,w*.2)}" fill="url(#gr)"/>`:`<circle cx="${x}" cy="${y}" r="4" fill="#ffc83d"/>`)+(v[i]&&range<15?`<text x="${x}" y="${y-8}" text-anchor="middle">${fa(v[i])}</text>`:'')+(range<15||i%3===0?`<text x="${x}" y="202" text-anchor="middle">${fa(J(days[i]).day)}</text>`:'')).join('')}</svg>`;
+ }
+ return `${ranges()}<div class="tabs">${[['bar','📊 ستونی'],['pie','🟡 دایره‌ای'],['line','📈 خطی']].map(([k,t])=>`<button class="${k===type?'on':''}" data-a="type" data-v="${k}">${t}</button>`).join('')}</div><div class="card"><h3>مجموع: ${dur(total)}</h3>${body}</div>`;
+}
+function summary(){
+ const days=last(range),a=bySub(days),total=a.reduce((t,x)=>t+x[1],0);
+ const t=today(),dates=D.logs.map(l=>l.date).filter(d=>d<=t).sort();
+ const months=new Map();
+ for(let d=dates[0]||t;d<=t;d=add(d,1)){
+  const j=J(d),key=j.year+'-'+j.month;
+  if(!months.has(key))months.set(key,{name:month(d),sec:0,active:0});
+  const m=months.get(key),s=sum(on(d));
+  m.sec+=s;
+  if(s)m.active++;
+ }
+ const M=[...months.values()].reverse(),max=Math.max(1,...M.map(m=>m.sec));
+ const change=(m,p)=>{
+  if(!p||!p.sec)return '';
+  const c=Math.round((m.sec-p.sec)/p.sec*100);
+  return `<b style="color:${c>=0?'#4ade80':'#ff6b8a'}">${c>=0?'▲':'▼'} ${fa(Math.abs(c))}٪</b>`;
+ };
+ return `${ranges()}<div class="card"><h3>جمع‌بندی</h3><div class="stats">${stat('⏱️','swing','مجموع',fa(total/3600)+' ساعت')}${stat('📅','bounce','روز فعال',fa(days.filter(d=>on(d).length).length))}${stat('🥇','swing','بیشترین',a[0]?esc(a[0][0]):'—')}</div></div>
+ <div class="card"><h3>درس‌ها</h3>${bars(a,a[0]?.[1]||1)}</div>
+ <div class="card"><h3>مقایسه‌ی ماهانه</h3>${M.map((m,i)=>`<div class="row between"><b>${m.name}${i===0?' (تا امروز)':''}</b>${change(m,M[i+1])}</div><small>${dur(m.sec)} • ${fa(m.active)} روز فعال</small><div class="track"><b class="on" style="width:${m.sec/max*100}%"></b></div>`).join('')}</div>`;
+}
+function gym(){
+ const t=today(),days=monthDays(0),all=days.filter(odd),done=all.filter(d=>D.gym[d]===true).length,p=done/all.length*100;
+ return `<div class="card"><h3>ورزش ${month(t)}</h3><div class="ring" style="background:conic-gradient(#34e0c0,#7c5cff ${p}%,#ffffff1c 0)"><div><i class="e swing">🏋️</i><b>${fa(done)}</b><small>از ${fa(all.length)} جلسه</small></div></div></div>
+ <div class="card"><div class="grid">${days.map(d=>{const g=odd(d),v=D.gym[d],miss=g&&d<t&&v!==true;return `<div class="day ${v===true?'g':miss?'missed':g?'gymday':'rest'} ${d===t?'today':''}"><b>${fa(J(d).day)}</b><span>${v===true?'✅':miss?'❌':g?'💪':'😴'}</span></div>`}).join('')}</div>
+ <div class="legend"><span><i class="g"></i>انجام شد</span><span><i class="missed"></i>نشد</span><span><i class="gymday"></i>پیش رو</span></div></div>`;
+}
+function render(){
+ const t=today(),p=period(),day=Math.round(date(t).getTime()/864e5);
+ shown=p+t;
+ $('hero').dataset.t=p;
+ $('hero').innerHTML=`<div class="row between"><div class="row"><div class="av" ${D.photo?`style="background-image:url('${D.photo}')"`:''}>${D.photo?'':'🧑‍🎓'}</div><div><b style="font-size:17px">${hello[p]} بخیر ${esc(D.name)}!</b><br><small>${full(t)}</small></div></div><button data-a="import">📂 وارد کردن</button></div>
+ <div class="quote">${quotes[day%quotes.length]}</div>
+ <div class="stats">${stat('⏱️','swing','امروز',fa(sum(on(t))/3600)+' ساعت')}${stat('🔥','fire','پشت‌سرهم',fa(streak())+' روز')}${stat(odd(t)?'💪':'😴','bounce','ورزش',odd(t)?'روز ورزش':'استراحت')}</div>`;
+ $('view').innerHTML=[home,calendar,chart,summary,gym][tab]();
+ $('nav').innerHTML=names.map((n,i)=>`<button class="${i===tab?'act':''}" data-a="tab" data-v="${i}"><svg viewBox="0 0 24 24">${ic[i]}</svg>${n}</button>`).join('');
+}
+document.onclick=e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const {a,v}=b.dataset;
+ if(a==='import')return $('file').click();
+ if(a==='tab'){tab=+v;scrollTo(0,0)}
+ if(a==='range')range=+v;
+ if(a==='type')type=v;
+ if(a==='month')off+=+v;
+ if(a==='day')sel=v;
+ render();
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+setInterval(()=>{if(shown!==period()+today())render()},60000);
+render();
+</script>
+<script>
+/* --- Supabase sync: داده از سرور می‌آید، localStorage کش آفلاین است --- */
+if(window.PanelSync&&PanelSync.configured){
+  PanelSync.load().then(function(d){
+    if(d&&d.subs&&d.logs){
+      var r=convert(d);
+      if(r.data.logs.length||Object.keys(r.data.gym).length){
+        D=r.data;
+        try{localStorage.setItem(KEY,JSON.stringify(D))}catch(x){}
+        render();
+      }
+    }
+  }).catch(function(e){console.warn(e)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استودیو مطالعه</title>
+<script>
+// تشخیص خودکار دستگاه: گوشی -> نسخه موبایل، کامپیوتر -> نسخه دسکتاپ
+// برای اجبار دستی: ?v=mobile یا ?v=desktop
+(function () {
+  var q = new URLSearchParams(location.search).get("v");
+  var mobile = q === "mobile" ||
+    (q !== "desktop" && (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || innerWidth <= 820));
+  location.replace(mobile ? "mobile.html" : "desktop.html");
+})();
+</script>
+</head>
+<body style="background:#0b0e24;color:#fff;font-family:Tahoma,sans-serif;text-align:center;padding-top:20vh">
+در حال باز کردن استودیو مطالعه…
+<noscript><p><a href="desktop.html" style="color:#ffc83d">نسخه دسکتاپ</a> · <a href="mobile.html" style="color:#ffc83d">نسخه موبایل</a></p></noscript>
+</body>
+</html>
