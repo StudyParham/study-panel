@@ -14,6 +14,11 @@
   location.replace(mobile ? "mobile.html" : "desktop.html");
 })();
 </script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#14104a">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </head>
 <body style="background:#0b0e24;color:#fff;font-family:Tahoma,sans-serif;text-align:center;padding-top:20vh">
 در حال باز کردن استودیو مطالعه…
